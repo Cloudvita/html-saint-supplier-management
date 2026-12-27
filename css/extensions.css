@@ -112,3 +112,137 @@
   text-transform: uppercase;
   letter-spacing: 0.03em;
 }
+
+/* ---- Ontology Explorer Extension ---- */
+.ont-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ont-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--slate-200, #e2e8f0);
+  background: var(--slate-50, #f8fafc);
+  color: var(--slate-700, #334155);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ont-pill.active {
+  background: var(--saint-700, #0f766e);
+  border-color: var(--saint-700, #0f766e);
+  color: #fff;
+}
+
+.ont-pill-count {
+  font-size: 10.5px;
+  opacity: 0.8;
+}
+
+.ont-sample-btn {
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px dashed var(--slate-300, #cbd5e1);
+  background: #fff;
+  font-size: 11.5px;
+  color: var(--slate-700, #334155);
+  cursor: pointer;
+}
+
+.ont-sample-btn:hover {
+  border-color: var(--saint-500, #14b8a6);
+  background: var(--saint-50, #f0fdfa);
+}
+
+.ont-alias-result {
+  background: var(--slate-50, #f8fafc);
+  border: 1px solid var(--slate-200, #e2e8f0);
+  border-left: 3px solid var(--saint-700, #0f766e);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.ont-cross-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 720px) {
+  .ont-cross-grid { grid-template-columns: 1fr; }
+}
+
+.ont-cross-card {
+  background: var(--slate-50, #f8fafc);
+  border: 1px solid var(--slate-200, #e2e8f0);
+  border-left: 3px solid var(--saint-600, #0d9488);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.ont-cross-card h4 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--slate-800, #1e293b);
+}
+
+.ont-cross-meta {
+  font-size: 12px;
+  color: var(--slate-700, #334155);
+  margin-top: 4px;
+  line-height: 1.45;
+}
+
+.ont-cross-meta code {
+  font-size: 11px;
+  background: #fff;
+  border: 1px solid var(--slate-200, #e2e8f0);
+  border-radius: 4px;
+  padding: 1px 4px;
+}
+
+.ont-coverage-bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  background: #fff;
+  border: 1px solid var(--slate-200, #e2e8f0);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+@media (max-width: 640px) {
+  .ont-coverage-bar { grid-template-columns: 1fr; }
+}
+
+.ont-coverage-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--slate-700, #334155);
+}
+
+.ont-progress-track {
+  margin-top: 6px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--slate-100, #f1f5f9);
+  overflow: hidden;
+}
+
+.ont-progress-fill {
+  height: 100%;
+  background: var(--saint-600, #0d9488);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.ont-progress-fill.ont-progress-emerald {
+  background: var(--emerald-700, #047857);
+}
+
