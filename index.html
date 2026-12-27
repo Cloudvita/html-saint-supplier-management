@@ -10,13 +10,14 @@
   <link rel="stylesheet" href="css/styles.css" />
   <style>
     /* Scoped styles for the About SAINT panel */
-    .about-copy {
-      max-width: 68ch;
+        .about-copy {
+      max-width: none;
       color: var(--slate-700, #334155);
       font-size: 14px;
       line-height: 1.6;
       margin: 0 0 12px;
     }
+
     .about-heading {
       font-size: 14px;
       font-weight: 700;
@@ -71,9 +72,9 @@
       padding: 1px 5px;
       white-space: nowrap;
     }
-    .about-callout {
+        .about-callout {
       margin-top: 18px;
-      max-width: 560px;
+      max-width: none;
       background: var(--slate-50, #f8fafc);
       border: 1px solid var(--slate-200, #e2e8f0);
       border-radius: 8px;
@@ -82,6 +83,7 @@
       line-height: 1.55;
       color: var(--slate-600, #475569);
     }
+
     .about-callout strong {
       color: var(--slate-800, #1e293b);
     }
@@ -134,36 +136,60 @@
       <!-- ---------------- About SAINT ---------------- -->
            <section class="panel" id="panel-about" role="tabpanel" aria-labelledby="tab-btn-about">
               <img src="images/saint-banner.gif" alt="SAINT supply chain workflow animation" style="width:100%; max-height:280px; object-fit:cover; border-radius:10px; border:1px solid var(--slate-200, #e2e8f0); margin-bottom:18px;" />
-        <h3 class="about-heading">What SAINT is</h3>
-        <p class="about-copy">
-          SAINT is a <strong>Simple Source-to-Procure</strong> platform: one place to run the buying
-          lifecycle from finding a supplier to paying them. The full scope spans sourcing and RFx,
-          supplier management, contracts, requisitions and purchase orders, and spend analysis.
-        </p>
-        <p class="about-copy">
-          This page is the <strong>supplier management module</strong> — onboarding suppliers, holding
-          the supplier master record, and watching for market events that change a supplier's risk.
-          It is a static build with no server, so the document OCR, news feed and email alerting are
-          simulated and clearly labelled as such.
-        </p>
-
-        <h3 class="about-heading">Why ontology matters in supplier management</h3>
-        <p class="about-copy">
-          An ontology is the agreed vocabulary a system uses to describe its world: what a supplier
-          is, which categories exist, and how those things relate to each other. It sounds like
-          bookkeeping. It decides whether a procurement team can answer basic questions about its own
-          spend.
-        </p>
-
+                <h3 class="about-heading">What SAINT is</h3>
         <div class="about-grid">
           <div class="about-card">
-            <h4>Spend you cannot see</h4>
+            <h4>Simple Source-to-Procure</h4>
             <p>
-              When category is free text, <code>IT Software</code>, <code>Software - IT</code> and
-              <code>software</code> are three different categories forever. You cannot negotiate a
-              volume discount you are unable to measure.
+              One place to run the buying lifecycle from finding a supplier to paying them:
+              sourcing and RFx, supplier management, contracts, POs, and spend analysis.
             </p>
           </div>
+
+          <div class="about-card">
+            <h4>Supplier management module</h4>
+            <p>
+              This page handles supplier onboarding, the master record, and watching market
+              events that change a supplier's risk profile.
+            </p>
+          </div>
+
+          <div class="about-card">
+            <h4>Static demo build</h4>
+            <p>
+              Runs entirely in your browser with local demo data. Document OCR, news scans, and
+              email alerting are simulated; live HTS lookups route through <code>/api/hts-search</code>.
+            </p>
+          </div>
+        </div>
+
+        <h3 class="about-heading">Why ontology matters in supplier management</h3>
+        <div class="about-grid">
+          <div class="about-card">
+            <h4>Shared vocabulary</h4>
+            <p>
+              Defines what a supplier is, which categories exist, and how records relate across
+              teams instead of leaving each tool to invent its own labels.
+            </p>
+          </div>
+
+          <div class="about-card">
+            <h4>Reliable answers</h4>
+            <p>
+              Sounding like bookkeeping, it actually decides whether procurement can answer basic
+              questions about spend, exposure, and compliance with confidence.
+            </p>
+          </div>
+
+          <div class="about-card">
+            <h4>Audit-ready structure</h4>
+            <p>
+              Separates verified standard codes from inferred suggestions so buyers and auditors
+              always know what is confirmed and what needs review.
+            </p>
+          </div>
+        </div>
+
 
           <div class="about-card">
             <h4>Suppliers you cannot count</h4>
@@ -217,25 +243,33 @@
           reading one, it records that it inferred it — so a buyer knows which values to check, and
           an auditor can tell the difference later.
         </div>
-                <h3 class="about-heading">Supplier management as a core function across every industry</h3>
-        <p class="about-copy">
-          Whether you are sourcing cloud software, precision components, retail inventory, port
-          drayage, or logistics capacity, suppliers sit on the critical path of revenue, quality,
-          and customer trust. Strong supplier management turns procurement from a reactive
-          back-office checklist into a discipline that protects margins, prevents operational
-          disruptions, and keeps compliance audit-ready.
-        </p>
-
-        <h3 class="about-heading">Common pitfalls teams run into</h3>
+                       <h3 class="about-heading">Supplier management as a core function across every industry</h3>
         <div class="about-grid">
           <div class="about-card">
-            <h4>Fragmented onboarding</h4>
+            <h4>Revenue &amp; continuity</h4>
             <p>
-              W-9s, certifications, insurance limits, and security reviews live across emails and
-              shared drives. Missing one industry-specific requirement turns into a costly delay
-              after a contract is already signed.
+              From cloud software and precision parts to retail inventory and port drayage,
+              suppliers sit directly on the critical path of delivery and customer trust.
             </p>
           </div>
+
+          <div class="about-card">
+            <h4>Cost &amp; margin protection</h4>
+            <p>
+              Consistent data, early tariff visibility, and consolidated spend turn procurement
+              from a reactive cost center into a margin-protecting discipline.
+            </p>
+          </div>
+
+          <div class="about-card">
+            <h4>Audit-ready compliance</h4>
+            <p>
+              Centralized onboarding records, certifications, and role-based governance keep every
+              industry sector ready for internal and regulatory reviews.
+            </p>
+          </div>
+        </div>
+
 
           <div class="about-card">
             <h4>Late risk &amp; tariff surprises</h4>
