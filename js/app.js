@@ -1,8 +1,3 @@
-/**
- * SAINT app entry point — wires up tab navigation and mounts every component
- * exactly once. No framework, no virtual DOM: each component owns a fixed
- * DOM region and re-renders only itself in response to store changes.
- */
 (function (global) {
   "use strict";
 
@@ -12,10 +7,12 @@
     const tabsNav = document.getElementById("tabs");
     const buttons = Array.from(tabsNav.querySelectorAll(".tab-btn"));
     const panels = {
+      about: document.getElementById("panel-about"),
       alerts: document.getElementById("panel-alerts"),
       add: document.getElementById("panel-add"),
       suppliers: document.getElementById("panel-suppliers"),
       genie: document.getElementById("panel-genie"),
+      tariffs: document.getElementById("panel-tariffs"),
       users: document.getElementById("panel-users"),
     };
 
@@ -32,10 +29,9 @@
       activate(btn.dataset.tab);
     });
 
-    activate("alerts");
+    activate("about");
   }
 
-  /** Header indicator showing which user the demo is acting as. */
   function initActingAsChip() {
     const chip = document.getElementById("acting-as-chip");
     if (!chip) return;
@@ -55,22 +51,6 @@
     render();
     SAINT.users.subscribe(render);
   }
-  const panels = {
-      about: document.getElementById("panel-about"),
-      alerts: document.getElementById("panel-alerts"),
-      add: document.getElementById("panel-add"),
-      suppliers: document.getElementById("panel-suppliers"),
-      genie: document.getElementById("panel-genie"),
-      users: document.getElementById("panel-users"),
-          about: document.getElementById("panel-about"),
-      alerts: document.getElementById("panel-alerts"),
-      add: document.getElementById("panel-add"),
-      suppliers: document.getElementById("panel-suppliers"),
-      genie: document.getElementById("panel-genie"),
-      tariffs: document.getElementById("panel-tariffs"),
-      users: document.getElementById("panel-users"),
-
-    };
 
   function boot() {
     initTabs();
@@ -78,12 +58,9 @@
     SAINT.components.form.init();
     SAINT.components.table.init();
     SAINT.components.genie.init();
-    SAINT.components.users.init();
     SAINT.components.tariffs.init();
+    SAINT.components.users.init();
     initActingAsChip();
-    activate("about")
-        
-
   }
 
   if (document.readyState === "loading") {
