@@ -8,6 +8,84 @@
   <meta http-equiv="Content-Security-Policy"
         content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self';" />
   <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    /* Scoped styles for the About SAINT panel */
+    .about-copy {
+      max-width: 68ch;
+      color: var(--slate-700, #334155);
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 0 0 12px;
+    }
+    .about-heading {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--slate-900, #0f172a);
+      margin: 24px 0 10px;
+    }
+    .about-heading:first-child {
+      margin-top: 4px;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    @media (max-width: 900px) {
+      .about-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 600px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .about-card {
+      background: #fff;
+      border: 1px solid var(--slate-200, #e2e8f0);
+      border-left: 3px solid var(--emerald-700, #0f766e);
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+    .about-card h4 {
+      margin: 0 0 6px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--slate-900, #0f172a);
+    }
+    .about-card p {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--slate-600, #475569);
+    }
+    .about-card code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      background: var(--slate-100, #f1f5f9);
+      color: var(--slate-800, #1e293b);
+      border: 1px solid var(--slate-200, #e2e8f0);
+      border-radius: 4px;
+      padding: 1px 5px;
+      white-space: nowrap;
+    }
+    .about-callout {
+      margin-top: 18px;
+      max-width: 560px;
+      background: var(--slate-50, #f8fafc);
+      border: 1px solid var(--slate-200, #e2e8f0);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--slate-600, #475569);
+    }
+    .about-callout strong {
+      color: var(--slate-800, #1e293b);
+    }
+  </style>
 </head>
 <body>
   <header class="app-header">
@@ -28,6 +106,9 @@
 
   <div class="wrap">
     <nav class="tabs" id="tabs" role="tablist" aria-label="Supplier management sections">
+      <button type="button" class="tab-btn" role="tab" data-tab="about" id="tab-btn-about" aria-controls="panel-about">
+        About SAINT
+      </button>
       <button type="button" class="tab-btn" role="tab" data-tab="alerts" id="tab-btn-alerts" aria-controls="panel-alerts">
         Risk Alerts <span id="alert-count-chip"></span>
       </button>
@@ -43,14 +124,98 @@
       <button type="button" class="tab-btn" role="tab" data-tab="users" id="tab-btn-users" aria-controls="panel-users">
         Users
       </button>
-      <button type="button" class="tab-btn" role="tab" data-tab="about" id="tab-btn-about" aria-controls="panel-about">
-        About SAINT
-      </button>
     </nav>
 
     <main>
+      <!-- ---------------- About SAINT ---------------- -->
+      <section class="panel" id="panel-about" role="tabpanel" aria-labelledby="tab-btn-about">
+        <h3 class="about-heading">What SAINT is</h3>
+        <p class="about-copy">
+          SAINT is a <strong>Simple Source-to-Procure</strong> platform: one place to run the buying
+          lifecycle from finding a supplier to paying them. The full scope spans sourcing and RFx,
+          supplier management, contracts, requisitions and purchase orders, and spend analysis.
+        </p>
+        <p class="about-copy">
+          This page is the <strong>supplier management module</strong> — onboarding suppliers, holding
+          the supplier master record, and watching for market events that change a supplier's risk.
+          It is a static build with no server, so the document OCR, news feed and email alerting are
+          simulated and clearly labelled as such.
+        </p>
+
+        <h3 class="about-heading">Why ontology matters in supplier management</h3>
+        <p class="about-copy">
+          An ontology is the agreed vocabulary a system uses to describe its world: what a supplier
+          is, which categories exist, and how those things relate to each other. It sounds like
+          bookkeeping. It decides whether a procurement team can answer basic questions about its own
+          spend.
+        </p>
+
+        <div class="about-grid">
+          <div class="about-card">
+            <h4>Spend you cannot see</h4>
+            <p>
+              When category is free text, <code>IT Software</code>, <code>Software - IT</code> and
+              <code>software</code> are three different categories forever. You cannot negotiate a
+              volume discount you are unable to measure.
+            </p>
+          </div>
+
+          <div class="about-card">
+            <h4>Suppliers you cannot count</h4>
+            <p>
+              The same legal entity entered three ways is three suppliers. Consolidation targets,
+              total risk exposure and payment-term compliance all fragment across records that
+              nothing ties together.
+            </p>
+          </div>
+
+          <div class="about-card">
+            <h4>Controls that cannot fire</h4>
+            <p>
+              Which contract clauses, insurance limits and due diligence a supplier needs depends on
+              what they supply. If that is a typo-prone string, the control is advice rather than
+              enforcement.
+            </p>
+          </div>
+
+          <div class="about-card">
+            <h4>Answers you cannot join</h4>
+            <p>
+              One supplier appears in contracts, purchase orders, invoices and risk feeds. "What is
+              our total exposure here?" is answerable only when all four refer to that supplier, and
+              that category, by the same identifiers.
+            </p>
+          </div>
+
+          <div class="about-card">
+            <h4>AI that cannot compound</h4>
+            <p>
+              An agent is limited by the model of the world beneath it. Without shared codes each
+              inference is used once and thrown away; with them, every classification a human
+              confirms makes the next one more accurate.
+            </p>
+          </div>
+
+          <div class="about-card">
+            <h4>Codes, not labels</h4>
+            <p>
+              Labels are for people, codes are for aggregation. A standard scheme such as UNSPSC
+              gives every category a stable code and a parent, so spend rolls up: Software into IT
+              into total.
+            </p>
+          </div>
+        </div>
+
+        <div class="about-callout">
+          <strong>Provenance counts as much as the code.</strong> A verified commodity code and an
+          educated guess must never look alike on screen. Where SAINT infers a category rather than
+          reading one, it records that it inferred it — so a buyer knows which values to check, and
+          an auditor can tell the difference later.
+        </div>
+      </section>
+
       <!-- ---------------- Risk Alerts ---------------- -->
-      <section class="panel" id="panel-alerts" role="tabpanel" aria-labelledby="tab-btn-alerts">
+      <section class="panel" id="panel-alerts" role="tabpanel" aria-labelledby="tab-btn-alerts" hidden>
         <div id="alerts-mount"></div>
       </section>
 
@@ -304,78 +469,6 @@
       <!-- ---------------- User Administration ---------------- -->
       <section class="panel" id="panel-users" role="tabpanel" aria-labelledby="tab-btn-users" hidden>
         <div id="users-mount"></div>
-      </section>
-
-      <!-- ---------------- About SAINT ---------------- -->
-      <section class="panel" id="panel-about" role="tabpanel" aria-labelledby="tab-btn-about" hidden>
-        <h1 class="page-title">About SAINT</h1>
-        <p class="page-sub">
-          Supplier Analyzer &amp; Intelligence Network Tool (SAINT) helps procurement teams onboard
-          suppliers, standardize records, and monitor risk events in one place.
-        </p>
-
-        <div class="card card-pad mt-4">
-          <h3 class="section-title" style="margin-top:0;">What this module does</h3>
-          <p class="muted">
-            This static HTML build lets you walk through the core supplier lifecycle directly in your
-            browser: onboarding with simulated W-9 pre-fill, tracking supplier records and statuses,
-            running on-demand news and risk scans through AI Genie, reviewing risk alerts, and
-            managing team roles. All data stays locally in your browser's localStorage with no
-            server or external API calls.
-          </p>
-
-          <h3 class="section-title">How ontology applies to supplier management</h3>
-          <p class="muted">
-            In procurement, the same concept often shows up under different names across forms,
-            invoices, spreadsheets, and news feeds. An ontology solves that by acting as a shared,
-            structured vocabulary for the entire platform: one agreed definition for every term,
-            status, category, and relationship.
-          </p>
-
-          <div class="grid grid-2 mt-4">
-            <div>
-              <h4 style="margin:0 0 6px;">One source of truth</h4>
-              <p class="muted" style="margin:0;">
-                Controlled lists (such as company types, tax classifications, payment terms,
-                currencies, supplier statuses, and user roles) live in <code>js/ontology.js</code>
-                instead of being duplicated across separate forms, tables, and scripts.
-              </p>
-            </div>
-
-            <div>
-              <h4 style="margin:0 0 6px;">Consistent validation &amp; reporting</h4>
-              <p class="muted" style="margin:0;">
-                When every record uses canonical values, validation rules catch bad inputs early and
-                filters, dashboards, and audits never split data across spelling variations or
-                outdated labels.
-              </p>
-            </div>
-
-            <div>
-              <h4 style="margin:0 0 6px;">Clearer risk intelligence</h4>
-              <p class="muted" style="margin:0;">
-                Shared categories and event types let AI Genie and Risk Alerts connect supplier
-                profiles with relevant market events like mergers, bankruptcies, disputes, or
-                regulatory disruptions without missing alternate wording.
-              </p>
-            </div>
-
-            <div>
-              <h4 style="margin:0 0 6px;">Scalable governance</h4>
-              <p class="muted" style="margin:0;">
-                Because terms are modeled separately from the UI, teams can extend vocabularies,
-                map external standards or ERP codes, and assign role-based edit permissions as
-                sourcing operations grow.
-              </p>
-            </div>
-          </div>
-
-          <p class="note mt-4">
-            In this build, the ontology powers validation, user roles, and record attributes behind
-            the scenes via <code>js/ontology.js</code>. It is designed to mirror the schema layer a
-            production server and live intelligence pipeline share.
-          </p>
-        </div>
       </section>
     </main>
 
