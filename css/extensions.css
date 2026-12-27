@@ -1,0 +1,114 @@
+/* =========================================================================
+ * SAINT Append-Only Extensions Stylesheet (css/extensions.css)
+ * Matches core :root tokens (--saint-*, --slate-*) in css/styles.css.
+ * ========================================================================= */
+
+.workflow-strip {
+  background: #fff;
+  border-bottom: 1px solid var(--slate-200, #e2e8f0);
+  padding: 12px 0;
+}
+
+.workflow-strip-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.workflow-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--slate-50, #f8fafc);
+  border: 1px solid var(--slate-200, #e2e8f0);
+  border-radius: 8px;
+  padding: 7px 11px;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: var(--slate-800, #1e293b);
+  transition: border-color 0.15s ease, background 0.15s ease;
+  flex: 1 1 150px;
+  min-width: 0;
+}
+
+.workflow-step:hover {
+  border-color: var(--saint-500, #14b8a6);
+  background: var(--saint-50, #f0fdfa);
+}
+
+.workflow-step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--saint-700, #0f766e);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.workflow-step-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.workflow-step-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--slate-800, #1e293b);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.workflow-step-sub {
+  font-size: 10.5px;
+  color: var(--slate-500, #64748b);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.workflow-arrow {
+  color: var(--slate-400, #94a3b8);
+  font-size: 14px;
+  font-weight: 700;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+@media (max-width: 820px) {
+  .workflow-arrow { display: none; }
+  .workflow-step { flex: 1 1 calc(50% - 8px); }
+}
+
+@media (max-width: 520px) {
+  .workflow-step { flex: 1 1 100%; }
+}
+
+.industry-intake-box {
+  margin-top: 18px;
+  border: 1px solid var(--saint-100, #ccfbf1);
+  border-left: 3px solid var(--saint-700, #0f766e);
+  border-radius: 8px;
+  background: var(--saint-50, #f0fdfa);
+  padding: 14px 16px 16px;
+}
+
+.industry-intake-box legend {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--saint-700, #0f766e);
+  padding: 0 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
