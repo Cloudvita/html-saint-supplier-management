@@ -682,3 +682,73 @@ footer.app-footer {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* ------------------------------------------------------------------ */
+/* User administration                                                 */
+/* ------------------------------------------------------------------ */
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Which user the demo is acting as. Styled as information, not as a control —
+   it must not read like a signed-in session badge, because it isn't one. */
+.acting-as {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--slate-500);
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  border-radius: 999px;
+  padding: 5px 10px;
+  white-space: nowrap;
+}
+.acting-as:empty { display: none; }
+
+/* The "this is not authentication" banner. Amber rather than red: it is a
+   standing clarification, not an error state. */
+.note-warn {
+  color: var(--amber-800);
+  background: var(--amber-50, #fffbeb);
+  border-color: var(--amber-200, #fde68a);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.note-warn strong { color: var(--amber-900, #78350f); }
+
+/* The row for the user currently being acted as. */
+.row-acting > td {
+  background: var(--saint-50, #f5f6ff);
+}
+
+/* Individual permission strings in the role matrix. */
+.perm-pill {
+  display: inline-block;
+  font-size: 11px;
+  background: var(--slate-100);
+  color: var(--slate-700);
+  border: 1px solid var(--slate-200);
+  border-radius: 4px;
+  padding: 2px 6px;
+  margin: 0 2px 3px 0;
+  white-space: nowrap;
+}
+
+/* Category codes we could not verify against a primary source. */
+.code-provisional {
+  border-bottom: 1px dotted var(--amber-800);
+  cursor: help;
+}
+
+/* Role switcher shown when the acting user cannot view user administration —
+   present so a demo can never strand itself outside the admin role. */
+.switch-back {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+}

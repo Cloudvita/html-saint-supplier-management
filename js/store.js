@@ -20,6 +20,13 @@
   const { createId, deepClone, debounce } = SAINT.utils;
   const { validateSupplier, maskTaxId } = SAINT.validation;
   const { buildDemoRows, generateNewsDigest } = SAINT.demoData;
+  const { category } = SAINT.ontology;
+
+  /** Who to attribute a write to. Replaces the old literal "system". Defensive
+   * because the store is also loaded by unit scripts that don't boot users.js. */
+  function actor() {
+    return (SAINT.users && SAINT.users.actorLabel()) || "system";
+  }
 
   const STORAGE_KEY = "saint.suppliers.v1";
   const ALERTS_KEY = "saint.alerts.v1";
@@ -134,6 +141,8 @@
         postalCode: data.postalCode,
         country: data.country,
         category: data.category,
+        categoryCode: data.categoryCode,
+        categoryCodeSource: data.categoryCodeSource,
         paymentTerms: data.paymentTerms,
         currency: data.currency,
         status: data.status,
@@ -154,6 +163,8 @@
           : null,
         createdAt: now,
         updatedAt: now,
+        createdBy: actor(),
+        updatedBy: actor(),
       };
       suppliers.set(record.id, record);
 
@@ -202,6 +213,8 @@
       const withAlerts = rows.map((s) => ({
         ...toPublicSupplier(s),
         taxIdMasked: maskTaxId(s.taxIdLast4, s.taxIdType),
+        categoryPath: s.categoryCode ? category.pathLabel(s.categoryCode) : null,
+        categoryVerified: s.categoryCode ? category.isVerified(s.categoryCode) : false,
         riskAlerts: openAlertsFor(s.id),
       }));
 
@@ -218,6 +231,7 @@
       s.marketNews = digest;
       s.marketNewsUpdated = new Date().toISOString();
       s.updatedAt = s.marketNewsUpdated;
+      s.updatedBy = actor();
 
       const createdAlerts = [];
       if (s.alertsEnabled) {
@@ -294,6 +308,9 @@
       const a = alerts.get(id);
       if (!a) return;
       a.status = "DISMISSED";
+      // Alert disposition is audit evidence — record who closed it and when.
+      a.decidedBy = actor();
+      a.decidedAt = new Date().toISOString();
       persistDebounced();
       notify();
     }
@@ -303,6 +320,8 @@
       alerts.forEach((a) => {
         if (a.status === "NEW" || a.status === "NOTIFIED") {
           a.status = "DISMISSED";
+          a.decidedBy = actor();
+          a.decidedAt = new Date().toISOString();
           changed = true;
         }
       });

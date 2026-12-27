@@ -1,28 +1,26 @@
 /**
- * SAINT.validation — mirrors the field rules from the original Zod schema
- * (src/lib/validation.ts) so a supplier accepted here would also pass the
- * original server-side schema.
+ * SAINT.validation — field rules for supplier input.
+ *
+ * The controlled vocabularies are no longer declared here. They come from
+ * SAINT.ontology.VOCAB, which is the single source of truth shared with the
+ * store, the components and the user admin module. The names below are kept as
+ * re-exports so existing callers keep working, but adding or removing a value
+ * is now a one-line change in js/ontology.js instead of an edit in three files
+ * that nothing keeps in step.
  */
 (function (global) {
   "use strict";
 
   const SAINT = (global.SAINT = global.SAINT || {});
+  const { VOCAB, category } = SAINT.ontology;
 
-  const companyTypes = ["PUBLIC", "PRIVATE"];
-  const supplierStatuses = ["DRAFT", "ACTIVE", "ON_HOLD", "BLOCKED"];
-  const taxClassifications = [
-    "INDIVIDUAL_SOLE_PROPRIETOR",
-    "C_CORPORATION",
-    "S_CORPORATION",
-    "PARTNERSHIP",
-    "TRUST_ESTATE",
-    "LLC",
-    "OTHER",
-    "UNKNOWN",
-  ];
-  const newsCadences = ["DAILY", "WEEKLY", "MONTHLY"];
-  const paymentTermsOptions = ["NET15", "NET30", "NET45", "NET60", "NET90", "DUE_ON_RECEIPT"];
-  const currencyOptions = ["USD", "EUR", "GBP", "INR", "CAD", "AUD"];
+  // Re-exported from the ontology; do not re-declare these literals.
+  const companyTypes = VOCAB.companyType.codes;
+  const supplierStatuses = VOCAB.supplierStatus.codes;
+  const taxClassifications = VOCAB.taxClassification.codes;
+  const newsCadences = VOCAB.newsCadence.codes;
+  const paymentTermsOptions = VOCAB.paymentTerms.codes;
+  const currencyOptions = VOCAB.currency.codes;
 
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const TICKER_RE = /^[A-Za-z.-]+$/;
@@ -48,7 +46,7 @@
 
     data.dbaName = trimmed(raw.dbaName || "").slice(0, 200) || null;
 
-    data.companyType = companyTypes.includes(raw.companyType) ? raw.companyType : "PRIVATE";
+    data.companyType = VOCAB.companyType.coerce(raw.companyType, "PRIVATE");
 
     let ticker = trimmed(raw.tickerSymbol || "").toUpperCase();
     if (ticker) {
@@ -58,9 +56,7 @@
     }
     data.tickerSymbol = data.companyType === "PUBLIC" ? ticker || null : null;
 
-    data.taxClassification = taxClassifications.includes(raw.taxClassification)
-      ? raw.taxClassification
-      : "UNKNOWN";
+    data.taxClassification = VOCAB.taxClassification.coerce(raw.taxClassification, "UNKNOWN");
 
     data.taxIdType = raw.taxIdType === "SSN" ? "SSN" : "EIN";
 
@@ -87,11 +83,30 @@
     data.postalCode = trimmed(raw.postalCode || "").slice(0, 20) || null;
     data.country = trimmed(raw.country || "USA").slice(0, 60) || "USA";
     data.category = trimmed(raw.category || "").slice(0, 120) || null;
-    data.paymentTerms = paymentTermsOptions.includes(raw.paymentTerms) ? raw.paymentTerms : "NET30";
-    data.currency = currencyOptions.includes(raw.currency) ? raw.currency : "USD";
-    data.status = supplierStatuses.includes(raw.status) ? raw.status : "DRAFT";
+
+    // Resolve the free-text category to a taxonomy code so spend can be grouped.
+    // An explicit code on the input wins; otherwise fall back to the legacy alias
+    // table, then to a keyword suggestion. Null when nothing matches — a guess is
+    // never silently promoted to a classification.
+    if (category.find(raw.categoryCode)) {
+      data.categoryCode = String(raw.categoryCode);
+      data.categoryCodeSource = "explicit";
+    } else {
+      const alias = category.codeForLegacyCategory(data.category);
+      if (alias) {
+        data.categoryCode = alias;
+        data.categoryCodeSource = "alias";
+      } else {
+        const guess = category.suggest(data.category);
+        data.categoryCode = guess ? guess.code : null;
+        data.categoryCodeSource = guess ? "suggested" : null;
+      }
+    }
+    data.paymentTerms = VOCAB.paymentTerms.coerce(raw.paymentTerms, "NET30");
+    data.currency = VOCAB.currency.coerce(raw.currency, "USD");
+    data.status = VOCAB.supplierStatus.coerce(raw.status, "DRAFT");
     data.diverseSupplier = Boolean(raw.diverseSupplier);
-    data.newsCadence = newsCadences.includes(raw.newsCadence) ? raw.newsCadence : "WEEKLY";
+    data.newsCadence = VOCAB.newsCadence.coerce(raw.newsCadence, "WEEKLY");
     data.marketNews = trimmed(raw.marketNews || "").slice(0, 8000) || null;
     data.newsKeywords = trimmed(raw.newsKeywords || "").slice(0, 300) || null;
     data.alertsEnabled = raw.alertsEnabled !== undefined ? Boolean(raw.alertsEnabled) : true;
