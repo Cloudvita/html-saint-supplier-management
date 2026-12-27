@@ -62,6 +62,14 @@
       suppliers: document.getElementById("panel-suppliers"),
       genie: document.getElementById("panel-genie"),
       users: document.getElementById("panel-users"),
+          about: document.getElementById("panel-about"),
+      alerts: document.getElementById("panel-alerts"),
+      add: document.getElementById("panel-add"),
+      suppliers: document.getElementById("panel-suppliers"),
+      genie: document.getElementById("panel-genie"),
+      tariffs: document.getElementById("panel-tariffs"),
+      users: document.getElementById("panel-users"),
+
     };
 
   function boot() {
@@ -71,8 +79,11 @@
     SAINT.components.table.init();
     SAINT.components.genie.init();
     SAINT.components.users.init();
+    SAINT.components.tariffs.init();
     initActingAsChip();
     activate("about")
+        
+
   }
 
   if (document.readyState === "loading") {
