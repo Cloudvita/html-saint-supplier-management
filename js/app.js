@@ -55,6 +55,14 @@
     render();
     SAINT.users.subscribe(render);
   }
+  const panels = {
+      about: document.getElementById("panel-about"),
+      alerts: document.getElementById("panel-alerts"),
+      add: document.getElementById("panel-add"),
+      suppliers: document.getElementById("panel-suppliers"),
+      genie: document.getElementById("panel-genie"),
+      users: document.getElementById("panel-users"),
+    };
 
   function boot() {
     initTabs();
@@ -64,6 +72,7 @@
     SAINT.components.genie.init();
     SAINT.components.users.init();
     initActingAsChip();
+    activate("about")
   }
 
   if (document.readyState === "loading") {
