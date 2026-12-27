@@ -1,5 +1,5 @@
-export default async function handler(req, res) {
-  const keyword = String(req.query.keyword || "").trim();
+module.exports = async function handler(req, res) {
+  const keyword = String((req.query && req.query.keyword) || "").trim();
   if (keyword.length < 2) {
     return res.status(400).json({ error: "Provide at least 2 characters in ?keyword=" });
   }
@@ -22,6 +22,6 @@ export default async function handler(req, res) {
     res.setHeader("Cache-Control", "s-maxage=86400, stale-while-revalidate=3600");
     return res.status(200).json({ keyword, count: results.length, results });
   } catch (err) {
-    return res.status(500).json({ error: "Failed to reach USITC HTS API" });
+    return res.status(500).json({ error: err.message || "Failed to reach USITC HTS API" });
   }
-}
+};
