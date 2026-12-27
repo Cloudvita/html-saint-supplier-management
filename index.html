@@ -124,6 +124,10 @@
       <button type="button" class="tab-btn" role="tab" data-tab="users" id="tab-btn-users" aria-controls="panel-users">
         Users
       </button>
+            <button type="button" class="tab-btn" role="tab" data-tab="tariffs" id="tab-btn-tariffs" aria-controls="panel-tariffs">
+        Tariffs
+      </button>
+
     </nav>
 
     <main>
@@ -218,6 +222,11 @@
       <section class="panel" id="panel-alerts" role="tabpanel" aria-labelledby="tab-btn-alerts" hidden>
         <div id="alerts-mount"></div>
       </section>
+            <!-- ---------------- Tariffs ---------------- -->
+      <section class="panel" id="panel-tariffs" role="tabpanel" aria-labelledby="tab-btn-tariffs" hidden>
+        <div id="tariffs-mount"></div>
+      </section>
+
 
       <!-- ---------------- Add Supplier (static markup — bound once, never re-rendered) ---------------- -->
       <section class="panel" id="panel-add" role="tabpanel" aria-labelledby="tab-btn-add" hidden>
@@ -492,5 +501,6 @@
   <script src="js/components/genie.js"></script>
   <script src="js/components/users.js"></script>
   <script src="js/app.js"></script>
+    <script src="js/components/tariffs.js"></script>
 </body>
 </html>
