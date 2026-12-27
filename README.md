@@ -29,8 +29,15 @@ js/components/alerts.js Risk Alerts tab
 js/components/form.js   Add Supplier tab
 js/components/table.js  Suppliers tab (search/filter/expand)
 js/components/genie.js  AI Genie tab (bulk simulated news scan)
+js/ontology.js          Controlled vocabularies + procurement category taxonomy
+js/users.js             User accounts, roles, permission matrix (NOT auth — see below)
+js/components/users.js  User Administration tab
 js/app.js               Tab wiring + boots every component
 ```
+
+Load order matters: `ontology.js` defines the vocabularies that `validation.js`,
+`users.js` and `store.js` all read, and `users.js` must precede `store.js`
+because the store stamps `createdBy` on seeded records as it loads.
 
 Everything attaches to a single global, `window.SAINT`, to avoid polluting
 the global namespace while still working as plain `<script>` tags (no
@@ -70,6 +77,94 @@ To wire in the real integrations, replace the calls in `js/demo-data.js`
 (`generateNewsDigest`, `simulateW9Extraction`) with `fetch()` calls to your
 own backend endpoints that hold the actual AWS/news-API credentials —
 never call Textract, SES, or a paid news API directly from browser code.
+
+## Ontology
+
+`js/ontology.js` is the single source of truth for every controlled vocabulary
+in the app — company type, supplier status, tax classification, news cadence,
+payment terms, currency, risk event, severity, alert status, user role, user
+status. Nothing else declares those lists.
+
+This replaced real duplication. The same vocabularies had been written out
+independently in the server build's pgEnums, its Zod lists, and this build's
+`js/validation.js`, with nothing keeping them in step — and they had already
+drifted: this build grew a `DAILY` news cadence plus `paymentTerms` and
+`currency` lists the server enums never had. Literal string unions match until
+the day they don't. Adding a value is now a one-line change in one file.
+
+Each vocabulary exposes `codes`, `has()`, `labelOf()`, `chipOf()`, `rankOf()`
+and `coerce(value, fallback)`, so untrusted input is narrowed in one place
+rather than by an `includes()` check written out at each call site.
+
+### Category taxonomy
+
+`category` used to be free text, which makes spend analytics impossible — "IT
+Software" and "Software - IT" stay different categories forever. Categories now
+resolve to codes, and suppliers carry `categoryCode` alongside the original
+label. Existing records migrate through an alias table, so the ten seeded
+suppliers gained codes without anyone re-keying them.
+
+**The bundled taxonomy is a starter subset, not the UNSPSC dataset.** Every node
+carries a `source`:
+
+| `source` | Meaning |
+|---|---|
+| `onet` | Verified verbatim against the [O*NET 30.2 UNSPSC Reference](https://www.onetcenter.org/dictionary/30.2/text/unspsc_reference.html) (U.S. Department of Labor / ETA, CC BY 4.0). Code and title are exact. |
+| `provisional` | Plausible but **unverified** — it may not be a real UNSPSC code. |
+
+That O*NET extract only covers segments 10–24 (physical goods), so every
+service segment here — logistics, facilities, professional services, staffing —
+is provisional. The UI marks provisional codes so a guess is never mistaken for
+a commodity code.
+
+Before relying on these codes, replace the tree with the licensed UNSPSC
+dataset from GS1 US:
+
+```js
+SAINT.ontology.category.loadTaxonomy(nodes, { complete: true, scheme: "UNSPSC v26" });
+// nodes: [{ code, title, source, children: [{ code, title, source }] }]
+```
+
+`suggest(text)` returns `{ code, title, confidence, basis }` where `basis` lists
+the words that matched. The confidence is a word count, not a model probability
+— it exists so the UI can show *why* a code was proposed rather than asserting
+a match.
+
+## User administration
+
+The **Users** tab manages accounts, roles and permissions, and sets which user
+the demo is acting as. Records now carry real attribution: `createdBy`,
+`updatedBy`, and `decidedBy`/`decidedAt` on dismissed alerts, replacing the
+literal string `"system"`.
+
+### This is not authentication
+
+**It is not a security boundary and it must not be presented as one.** This is a
+static page with no server. Accounts and roles live in `localStorage`, which the
+person using the browser fully controls — anyone can open devtools and make
+themselves an administrator in one line. There is no password, no session, and
+nothing to verify against without a backend.
+
+What it does provide: a data model for users, roles and permissions that the
+server build can adopt unchanged; role-based UI gating, so the product can be
+demonstrated from a buyer's or an approver's point of view; and attribution on
+records. The role switcher stays reachable even for roles without `user.view`,
+deliberately — hiding it would imply an enforcement that does not exist, and
+would otherwise strand a demo outside the admin role.
+
+### Roles
+
+| Role | Grants |
+|---|---|
+| Administrator | everything, including `user.manage` |
+| Approver | view/edit suppliers, view and dismiss alerts, run the Genie, `user.view` |
+| Buyer | view/create/edit suppliers, view alerts, run the Genie |
+| Viewer | view suppliers and alerts |
+
+The matrix lives in `ROLE_PERMISSIONS` in `js/users.js` as data, not code, so
+changing what a Buyer may do needs no component edit. One rule is enforced in
+the data layer rather than the UI, so a direct call can't bypass it either: the
+last active administrator cannot be demoted or disabled.
 
 ## Design notes (best practices applied)
 

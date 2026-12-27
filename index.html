@@ -19,7 +19,10 @@
           <p>Static HTML build — runs entirely in your browser</p>
         </div>
       </div>
-      <span class="demo-pill">Local demo data</span>
+      <div class="header-right">
+        <span class="acting-as" id="acting-as-chip" aria-live="polite"></span>
+        <span class="demo-pill">Local demo data</span>
+      </div>
     </div>
   </header>
 
@@ -36,6 +39,9 @@
       </button>
       <button type="button" class="tab-btn" role="tab" data-tab="genie" id="tab-btn-genie" aria-controls="panel-genie">
         AI Genie
+      </button>
+      <button type="button" class="tab-btn" role="tab" data-tab="users" id="tab-btn-users" aria-controls="panel-users">
+        Users
       </button>
     </nav>
 
@@ -291,6 +297,11 @@
           <div class="genie-log" id="genie-log"></div>
         </div>
       </section>
+
+      <!-- ---------------- User Administration ---------------- -->
+      <section class="panel" id="panel-users" role="tabpanel" aria-labelledby="tab-btn-users" hidden>
+        <div id="users-mount"></div>
+      </section>
     </main>
 
     <footer class="app-footer">
@@ -300,6 +311,10 @@
   </div>
 
   <script src="js/utils.js"></script>
+  <!-- ontology defines the vocabularies that validation, users and the store all read -->
+  <script src="js/ontology.js"></script>
+  <!-- users must precede store.js: the store stamps createdBy on seeded records at load -->
+  <script src="js/users.js"></script>
   <script src="js/validation.js"></script>
   <script src="js/demo-data.js"></script>
   <script src="js/store.js"></script>
@@ -307,6 +322,7 @@
   <script src="js/components/form.js"></script>
   <script src="js/components/table.js"></script>
   <script src="js/components/genie.js"></script>
+  <script src="js/components/users.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

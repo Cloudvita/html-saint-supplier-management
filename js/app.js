@@ -16,6 +16,7 @@
       add: document.getElementById("panel-add"),
       suppliers: document.getElementById("panel-suppliers"),
       genie: document.getElementById("panel-genie"),
+      users: document.getElementById("panel-users"),
     };
 
     function activate(key) {
@@ -34,12 +35,35 @@
     activate("alerts");
   }
 
+  /** Header indicator showing which user the demo is acting as. */
+  function initActingAsChip() {
+    const chip = document.getElementById("acting-as-chip");
+    if (!chip) return;
+    const { VOCAB } = SAINT.ontology;
+
+    function render() {
+      const u = SAINT.users.getCurrentUser();
+      if (!u) {
+        chip.textContent = "";
+        chip.removeAttribute("title");
+        return;
+      }
+      chip.textContent = `${u.name} · ${VOCAB.userRole.labelOf(u.role)}`;
+      chip.title = "Acting as this user. Change it on the Users tab — this is a demo role, not a login.";
+    }
+
+    render();
+    SAINT.users.subscribe(render);
+  }
+
   function boot() {
     initTabs();
     SAINT.components.alerts.init();
     SAINT.components.form.init();
     SAINT.components.table.init();
     SAINT.components.genie.init();
+    SAINT.components.users.init();
+    initActingAsChip();
   }
 
   if (document.readyState === "loading") {
