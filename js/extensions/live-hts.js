@@ -61,9 +61,10 @@
               </tbody>
             </table>
           </div>`;
-      } catch (err) {
-        out.innerHTML = `<p class="muted">Live lookup failed (works on Vercel once deployed with <code>api/hts-search.js</code>).</p>`;
+            } catch (err) {
+        out.innerHTML = `<p class="muted">Live lookup failed: ${escapeHtml(err.message)} (open <code>/api/hts-search?keyword=${escapeHtml(q)}</code> to inspect).</p>`;
       }
+
     });
   }
 
