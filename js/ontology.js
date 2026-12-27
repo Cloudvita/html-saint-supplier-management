@@ -170,6 +170,29 @@
       { code: "INVITED", label: "Invited", chip: "chip-amber" },
       { code: "DISABLED", label: "Disabled", chip: "chip-red" },
     ]),
+
+        countryIso: defineVocab("countryIso", "Country of origin (ISO)", [
+      { code: "US", label: "United States" },
+      { code: "CN", label: "China" },
+      { code: "MX", label: "Mexico" },
+      { code: "CA", label: "Canada" },
+      { code: "DE", label: "Germany" },
+      { code: "JP", label: "Japan" },
+      { code: "KR", label: "South Korea" },
+      { code: "TW", label: "Taiwan" },
+      { code: "VN", label: "Vietnam" },
+      { code: "IN", label: "India" },
+      { code: "GB", label: "United Kingdom" },
+      { code: "IT", label: "Italy" },
+    ]),
+
+    tariffRiskLevel: defineVocab("tariffRiskLevel", "Tariff risk", [
+      { code: "LOW", label: "Low", chip: "chip-emerald", rank: 1 },
+      { code: "MODERATE", label: "Moderate", chip: "chip-amber", rank: 2 },
+      { code: "HIGH", label: "High", chip: "chip-orange", rank: 3 },
+      { code: "CRITICAL", label: "Critical", chip: "chip-critical", rank: 4 },
+    ]),
+
   };
 
   /* ------------------------------------------------------------------ */
