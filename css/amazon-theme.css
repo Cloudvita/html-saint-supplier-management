@@ -224,3 +224,177 @@ textarea:focus-visible {
   color: var(--amz-ink-muted);
   padding: 20px 0 28px;
 }
+
+/* ---- Human-crafted editorial layout for About SAINT ---- */
+.editorial-hero {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 36px;
+  align-items: center;
+  padding: 20px 0 10px;
+}
+
+.editorial-eyebrow {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--amz-orange-dark);
+  margin: 0 0 10px;
+}
+
+.editorial-title {
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--amz-ink);
+  margin: 0 0 14px;
+}
+
+.editorial-lead {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--amz-ink-muted);
+  margin: 0 0 14px;
+  max-width: 56ch;
+}
+
+.editorial-meta {
+  font-size: 12px;
+  color: var(--slate-500);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.editorial-hero-media img {
+  width: 100%;
+  display: block;
+  border-radius: 10px;
+  border: 1px solid var(--amz-border);
+  background: var(--amz-surface);
+}
+
+.editorial-rule {
+  border: 0;
+  border-top: 1px solid var(--amz-border);
+  margin: 34px 0;
+}
+
+.editorial-split {
+  display: grid;
+  grid-template-columns: 0.9fr 1.4fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.editorial-h3 {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--amz-ink);
+  margin: 0 0 10px;
+}
+
+.editorial-body {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--amz-ink-muted);
+  margin: 0;
+}
+
+.editorial-compare-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--amz-border);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--amz-ink);
+}
+
+.editorial-compare-row > span:first-child {
+  color: var(--amz-ink-muted);
+}
+
+.editorial-compare-head {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--amz-ink-muted);
+  padding-top: 0;
+}
+
+.editorial-compare-head > span:last-child {
+  color: var(--amz-ink);
+}
+
+.editorial-band {
+  background: var(--amz-surface);
+  border-radius: 10px;
+  padding: 26px 28px;
+}
+
+.editorial-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.editorial-step {
+  border-top: 2px solid var(--amz-ink);
+  padding-top: 12px;
+}
+
+.editorial-step-idx {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--amz-orange-dark);
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+
+.editorial-step h4 {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--amz-ink);
+  margin: 0 0 6px;
+}
+
+.editorial-step p {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--amz-ink-muted);
+  margin: 0;
+}
+
+.editorial-footnote {
+  margin: 26px 0 6px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--amz-ink-muted);
+  max-width: 72ch;
+}
+
+@media (max-width: 860px) {
+  .editorial-hero,
+  .editorial-split {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .editorial-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .editorial-compare-row,
+  .editorial-steps {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
