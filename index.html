@@ -134,191 +134,106 @@
 
     <main>
       <!-- ---------------- About SAINT ---------------- -->
-           <section class="panel" id="panel-about" role="tabpanel" aria-labelledby="tab-btn-about">
-              <img src="images/saint-banner.gif" alt="SAINT supply chain workflow animation" style="width:100%; max-height:280px; object-fit:cover; border-radius:10px; border:1px solid var(--slate-200, #e2e8f0); margin-bottom:18px;" />
-                <h3 class="about-heading">What SAINT is</h3>
-        <div class="about-grid">
-          <div class="about-card">
-            <h4>Simple Source-to-Procure</h4>
-            <p>
-              One place to run the buying lifecycle from finding a supplier to paying them:
-              sourcing and RFx, supplier management, contracts, POs, and spend analysis.
+                 <!-- ---------------- About SAINT ---------------- -->
+      <section class="panel" id="panel-about" role="tabpanel" aria-labelledby="tab-btn-about">
+        <!-- Split hero -->
+        <div class="editorial-hero">
+          <div class="editorial-hero-copy">
+            <p class="editorial-eyebrow">Simple Source-to-Procure</p>
+            <h2 class="editorial-title">Supplier management without spreadsheet drift.</h2>
+            <p class="editorial-lead">
+              SAINT brings onboarding, master data, tariff lookups, risk alerts, and user
+              governance into one browser workspace. Built on a shared ontology so every team
+              reads from the same supplier record.
+            </p>
+            <p class="editorial-meta">
+              Static browser demo (localStorage only). Live HTS lookups route through
+              <code>/api/hts-search</code>; OCR, news scans, and email alerts are simulated.
             </p>
           </div>
-
-          <div class="about-card">
-            <h4>Supplier management module</h4>
-            <p>
-              This page handles supplier onboarding, the master record, and watching market
-              events that change a supplier's risk profile.
-            </p>
-          </div>
-
-          <div class="about-card">
-            <h4>Static demo build</h4>
-            <p>
-              Runs entirely in your browser with local demo data. Document OCR, news scans, and
-              email alerting are simulated; live HTS lookups route through <code>/api/hts-search</code>.
-            </p>
+          <div class="editorial-hero-media">
+            <img src="images/saint-banner.gif" alt="SAINT supply chain workflow animation" />
           </div>
         </div>
 
-        <h3 class="about-heading">Why ontology matters in supplier management</h3>
-        <div class="about-grid">
-          <div class="about-card">
-            <h4>Shared vocabulary</h4>
-            <p>
-              Defines what a supplier is, which categories exist, and how records relate across
-              teams instead of leaving each tool to invent its own labels.
+        <hr class="editorial-rule" />
+
+        <!-- Asymmetric problem vs. solution comparison (no repeating 3-card grids) -->
+        <div class="editorial-split">
+          <div class="editorial-split-aside">
+            <h3 class="editorial-h3">Why teams struggle across industries</h3>
+            <p class="editorial-body">
+              Whether you buy cloud software, steel fasteners, retail inventory, or port drayage,
+              suppliers sit directly on the critical path of revenue and compliance. The problem
+              is rarely a lack of tools. It is inconsistent data between them.
             </p>
           </div>
-
-          <div class="about-card">
-            <h4>Reliable answers</h4>
-            <p>
-              Sounding like bookkeeping, it actually decides whether procurement can answer basic
-              questions about spend, exposure, and compliance with confidence.
-            </p>
-          </div>
-
-          <div class="about-card">
-            <h4>Audit-ready structure</h4>
-            <p>
-              Separates verified standard codes from inferred suggestions so buyers and auditors
-              always know what is confirmed and what needs review.
-            </p>
-          </div>
-        </div>
-
-
-          <div class="about-card">
-            <h4>Suppliers you cannot count</h4>
-            <p>
-              The same legal entity entered three ways is three suppliers. Consolidation targets,
-              total risk exposure and payment-term compliance all fragment across records that
-              nothing ties together.
-            </p>
-          </div>
-
-          <div class="about-card">
-            <h4>Controls that cannot fire</h4>
-            <p>
-              Which contract clauses, insurance limits and due diligence a supplier needs depends on
-              what they supply. If that is a typo-prone string, the control is advice rather than
-              enforcement.
-            </p>
-          </div>
-
-          <div class="about-card">
-            <h4>Answers you cannot join</h4>
-            <p>
-              One supplier appears in contracts, purchase orders, invoices and risk feeds. "What is
-              our total exposure here?" is answerable only when all four refer to that supplier, and
-              that category, by the same identifiers.
-            </p>
-          </div>
-
-          <div class="about-card">
-            <h4>AI that cannot compound</h4>
-            <p>
-              An agent is limited by the model of the world beneath it. Without shared codes each
-              inference is used once and thrown away; with them, every classification a human
-              confirms makes the next one more accurate.
-            </p>
-          </div>
-
-          <div class="about-card">
-            <h4>Codes, not labels</h4>
-            <p>
-              Labels are for people, codes are for aggregation. A standard scheme such as UNSPSC
-              gives every category a stable code and a parent, so spend rolls up: Software into IT
-              into total.
-            </p>
+          <div class="editorial-compare">
+            <div class="editorial-compare-row editorial-compare-head">
+              <span>Without structure</span>
+              <span>With SAINT</span>
+            </div>
+            <div class="editorial-compare-row">
+              <span>Same vendor entered three ways across emails and sheets</span>
+              <span>One master supplier record tied to standard IDs</span>
+            </div>
+            <div class="editorial-compare-row">
+              <span>Free-text categories (<code>IT Software</code>, <code>software</code>) split spend</span>
+              <span>Shared UNSPSC, HS, and ISO codes make rollups reliable</span>
+            </div>
+            <div class="editorial-compare-row">
+              <span>Generic onboarding misses SOC 2, ISO, or port requirements</span>
+              <span>Industry-aware intake adapts fields to the supplier's sector</span>
+            </div>
+            <div class="editorial-compare-row">
+              <span>Tariff and dispute surprises found after shipments stall</span>
+              <span>Risk Alerts, AI Genie scans, and HTS lookups in one place</span>
+            </div>
           </div>
         </div>
 
-        <div class="about-callout">
-          <strong>Provenance counts as much as the code.</strong> A verified commodity code and an
-          educated guess must never look alike on screen. Where SAINT infers a category rather than
-          reading one, it records that it inferred it — so a buyer knows which values to check, and
-          an auditor can tell the difference later.
-        </div>
-                       <h3 class="about-heading">Supplier management as a core function across every industry</h3>
-        <div class="about-grid">
-          <div class="about-card">
-            <h4>Revenue &amp; continuity</h4>
-            <p>
-              From cloud software and precision parts to retail inventory and port drayage,
-              suppliers sit directly on the critical path of delivery and customer trust.
-            </p>
-          </div>
+        <hr class="editorial-rule" />
 
-          <div class="about-card">
-            <h4>Cost &amp; margin protection</h4>
-            <p>
-              Consistent data, early tariff visibility, and consolidated spend turn procurement
-              from a reactive cost center into a margin-protecting discipline.
-            </p>
-          </div>
-
-          <div class="about-card">
-            <h4>Audit-ready compliance</h4>
-            <p>
-              Centralized onboarding records, certifications, and role-based governance keep every
-              industry sector ready for internal and regulatory reviews.
-            </p>
-          </div>
-        </div>
-
-
-          <div class="about-card">
-            <h4>Late risk &amp; tariff surprises</h4>
-            <p>
-              Teams often learn about supplier financial stress, legal disputes, or sudden duty
-              changes only after a shipment is stuck at port or an invoice arrives over budget.
-            </p>
-          </div>
-
-          <div class="about-card">
-            <h4>Inconsistent master data</h4>
-            <p>
-              Duplicate vendor names, free-text categories, and unmapped country or HS codes make
-              spend rollups unreliable and slow down executive decisions when conditions shift.
-            </p>
+        <!-- One concrete example instead of abstract blurbs -->
+        <div class="editorial-band">
+          <h3 class="editorial-h3" style="margin-top:0;">How ontology works in practice: one supplier</h3>
+          <p class="editorial-body" style="max-width:68ch; margin-bottom:20px;">
+            Take <strong>Acme Industrial Supply</strong>, a valve manufacturer shipping from China.
+            An ontology is simply the shared rulebook that connects every tab below.
+          </p>
+          <div class="editorial-steps">
+            <div class="editorial-step">
+              <span class="editorial-step-idx">01</span>
+              <h4>Sector intake</h4>
+              <p>Selecting <strong>Manufacturing</strong> surfaces ISO quality and lead-time fields during onboarding.</p>
+            </div>
+            <div class="editorial-step">
+              <span class="editorial-step-idx">02</span>
+              <h4>Canonical mapping</h4>
+              <p>Free text like <code>PRC</code> or <code>mainland China</code> resolves to <code>CN</code>, and valves map to a single HS code.</p>
+            </div>
+            <div class="editorial-step">
+              <span class="editorial-step-idx">03</span>
+              <h4>Tariff &amp; risk link</h4>
+              <p><code>8481.80.90</code> + <code>CN</code> joins cleanly to duty rates, exposure math, and event alerts.</p>
+            </div>
+            <div class="editorial-step">
+              <span class="editorial-step-idx">04</span>
+              <h4>Role-based control</h4>
+              <p>Admins approve aliases, Approvers review proposals, and Buyers only pick approved terms.</p>
+            </div>
           </div>
         </div>
 
-        <h3 class="about-heading">How SAINT helps navigate modern supplier management</h3>
-        <div class="about-grid">
-          <div class="about-card">
-            <h4>Industry-aware intake</h4>
-            <p>
-              Choose the supplier's sector during onboarding to surface the right intake questions
-              immediately — from SOC 2 and SLA uptime in IT to ISO quality, lead times, and
-              C-TPAT/port compliance in physical supply chains.
-            </p>
-          </div>
-
-          <div class="about-card">
-            <h4>Shared ontology backbone</h4>
-            <p>
-              Canonical codes (UNSPSC, HS, and ISO country standards) keep every supplier record,
-              tariff check, and user role aligned under one vocabulary with clear provenance
-              between verified and inferred values.
-            </p>
-          </div>
-
-          <div class="about-card">
-            <h4>Continuous visibility &amp; governance</h4>
-            <p>
-              Risk Alerts, AI Genie scans, live HTS tariff lookups, and role-based user
-              administration bring monitoring and accountability into one workspace so teams can
-              act faster with fewer blind spots.
-            </p>
-          </div>
-        </div>
-
+        <!-- Quiet provenance footnote -->
+        <p class="editorial-footnote">
+          <strong>On provenance:</strong> A verified commodity code and an educated guess should
+          never look identical. Wherever SAINT infers a value rather than reading an exact match,
+          it labels it <em>inferred</em> so buyers know what to double-check and auditors can trace
+          the difference.
+        </p>
       </section>
+
 
       <!-- ---------------- Risk Alerts ---------------- -->
       <section class="panel" id="panel-alerts" role="tabpanel" aria-labelledby="tab-btn-alerts" hidden>
