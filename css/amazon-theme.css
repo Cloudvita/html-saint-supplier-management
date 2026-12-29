@@ -397,4 +397,53 @@ textarea:focus-visible {
     gap: 10px;
   }
 }
+/* ---- Top animated banner replacing old app-header ---- */
+.top-banner {
+  background: var(--amz-ink);
+  border-bottom: 3px solid var(--amz-orange);
+  padding: 12px 0 10px;
+}
+
+.top-banner .wrap {
+  position: relative;
+}
+
+.top-banner img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  display: block;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.top-banner-meta {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: #F0F4F7;
+}
+
+.top-banner-meta .demo-pill {
+  background: rgba(255, 153, 0, 0.16);
+  color: #FFB84D;
+  border: 1px solid rgba(255, 153, 0, 0.45);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Single-column hero now that banner sits at the top */
+.editorial-hero {
+  grid-template-columns: 1fr;
+  padding: 18px 0 6px;
+}
+
+.editorial-lead {
+  max-width: 72ch;
+}
 
