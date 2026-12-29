@@ -398,23 +398,22 @@ textarea:focus-visible {
   }
 }
 /* ---- Top animated banner replacing old app-header ---- */
+/* ---- Responsive top banner GIF (no cropping on any screen) ---- */
 .top-banner {
-  background: var(--amz-ink);
-  border-bottom: 3px solid var(--amz-orange);
+  background: #333E48;
+  border-bottom: 3px solid #FF9900;
   padding: 12px 0 10px;
 }
 
-.top-banner .wrap {
-  position: relative;
-}
-
-.top-banner img {
-  width: 100%;
-  max-height: 220px;
-  object-fit: cover;
+.top-banner-img {
   display: block;
+  width: 100%;
+  max-width: 1200px;
+  height: auto;
+  max-height: min(32vh, 280px);
+  object-fit: contain;
+  margin: 0 auto;
   border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .top-banner-meta {
@@ -422,7 +421,8 @@ textarea:focus-visible {
   justify-content: flex-end;
   align-items: center;
   gap: 10px;
-  margin-top: 8px;
+  max-width: 1200px;
+  margin: 8px auto 0;
   font-size: 12px;
   color: #F0F4F7;
 }
@@ -437,133 +437,17 @@ textarea:focus-visible {
   font-weight: 700;
 }
 
-/* Single-column hero now that banner sits at the top */
-.editorial-hero {
-  grid-template-columns: 1fr;
-  padding: 18px 0 6px;
-}
-
-/* ---- Overlay workflow steps 1-5 on top of the GIF ---- */
-.top-banner-stage {
-  position: relative;
-  border-radius: 10px;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.top-banner-stage img {
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
-  display: block;
-  border: 0;
-  border-radius: 0;
-}
-
-.top-banner-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(35, 43, 50, 0.92) 0%,
-    rgba(35, 43, 50, 0.45) 45%,
-    rgba(35, 43, 50, 0.08) 100%
-  );
-  pointer-events: none;
-}
-
-.banner-workflow {
-  position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.banner-step {
-  flex: 1 1 0;
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(35, 43, 50, 0.78);
-  backdrop-filter: blur(4px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 7px;
-  padding: 7px 10px;
-  color: #FFFFFF;
-}
-
-.banner-step-num {
-  width: 21px;
-  height: 21px;
-  border-radius: 999px;
-  background: var(--amz-orange);
-  color: var(--amz-ink-deep);
-  font-size: 11px;
-  font-weight: 800;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.banner-step strong {
-  display: block;
-  font-size: 11.5px;
-  line-height: 1.2;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.banner-step div > span {
-  display: block;
-  font-size: 10px;
-  color: #D9E2EC;
-  line-height: 1.25;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.banner-step-arrow {
-  color: var(--amz-orange);
-  font-size: 16px;
-  font-weight: 700;
-  flex-shrink: 0;
-  user-select: none;
-}
-
-@media (max-width: 860px) {
-  .top-banner-stage img {
-    height: 160px;
+@media (max-width: 640px) {
+  .top-banner {
+    padding: 8px 0;
   }
-  .banner-workflow {
-    position: static;
+  .top-banner-img {
+    max-height: none;
+    border-radius: 6px;
+  }
+  .top-banner-meta {
+    justify-content: center;
     flex-wrap: wrap;
-    background: var(--amz-ink-deep);
-    padding: 10px;
   }
-  .banner-step {
-    flex: 1 1 calc(50% - 8px);
-  }
-  .banner-step-arrow {
-    display: none;
-  }
-}
-
-@media (max-width: 520px) {
-  .banner-step {
-    flex: 1 1 100%;
-  }
-}
-
-
-.editorial-lead {
-  max-width: 72ch;
 }
 
